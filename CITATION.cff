@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+title: "Multidisciplinary Care, Brain-Computer Interfaces, and Corporate Ethics Economics in Carbon Monoxide-Induced Brain Injury"
+message: "If you use this working paper, bibliography, or simulation code, please cite it as below."
+type: article
+version: 0.1.0
+date-released: "2026-12-19"
+authors:
+  - family-names: Oh
+    given-names: Hyeon-Geun
+    name-particle: ""
+    orcid: "https://orcid.org/0009-0007-6327-2520"
+    affiliation: "Department of Cadastral Science, Cheongju University, Cheongju, Republic of Korea"
+repository-code: "https://github.com/ohhyeongeun/co-brain-injury-bci-ethics-economics"
+url: "https://github.com/ohhyeongeun/co-brain-injury-bci-ethics-economics"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - carbon monoxide poisoning
+  - delayed neurological sequelae
+  - neurorehabilitation
+  - brain-computer interface
+  - assistive technology
+  - health economics
+  - QALY
+  - corporate social responsibility
+  - signaling theory
+  - ethics-washing
