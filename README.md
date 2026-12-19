@@ -3,6 +3,10 @@
 **Multidisciplinary Care, Brain–Computer Interfaces, and Corporate Ethics Economics in Carbon Monoxide-Induced Brain Injury**  
 *일산화탄소 중독 뇌 손상 환자를 위한 다학제 돌봄, 뇌-컴퓨터 인터페이스(BCI) 보조기술, 보건경제학 및 기업 윤리 신호이론 연구*
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25415437.svg)](https://doi.org/10.5281/zenodo.25415437)
+[![Paper License: CC BY 4.0](https://img.shields.io/badge/Paper-CC%20BY%204.0-lightgrey.svg)](LICENSE)
+[![Code License: MIT](https://img.shields.io/badge/Code-MIT-blue.svg)](LICENSE)
+
 - **Author:** Hyeon-Geun Oh (`오현근`)
 - **Affiliation:** Department of Cadastral Science, Cheongju University, Cheongju, Republic of Korea
 - **ORCID:** [https://orcid.org/0009-0007-6327-2520](https://orcid.org/0009-0007-6327-2520)
@@ -64,6 +68,24 @@ pdflatex paper.tex
 ```
 
 For **arXiv** tarball packaging, place `paper/paper.tex`, `paper/references.bib` (or generated `paper.bbl`), and `simulations/figures/*.png` into a single clean archive (adjusting `\includegraphics` paths to relative flat paths if required). For **Zenodo DOI minting**, create a GitHub Release tagged `v0.1.0` after enabling Zenodo–GitHub integration (see [`submission/PREPRINT_CHECKLIST.md`](submission/PREPRINT_CHECKLIST.md)).
+
+---
+
+## How to Cite
+
+> Oh, H.-G. (2026). *Multidisciplinary Care, Brain-Computer Interfaces, and Corporate Ethics Economics in Carbon Monoxide-Induced Brain Injury* (Version v0.1.0). Zenodo. https://doi.org/10.5281/zenodo.25415437
+
+```bibtex
+@article{oh2026cobraininjurybci,
+  author       = {Oh, Hyeon-Geun},
+  title        = {Multidisciplinary Care, Brain-Computer Interfaces, and Corporate Ethics Economics in Carbon Monoxide-Induced Brain Injury},
+  year         = {2026},
+  version      = {v0.1.0},
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25415437},
+  url          = {https://doi.org/10.5281/zenodo.25415437}
+}
+```
 
 ---
 
