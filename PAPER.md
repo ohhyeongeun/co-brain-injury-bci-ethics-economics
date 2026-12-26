@@ -61,3 +61,11 @@ Using a reproducible Python toy model (`simulations/verify_model.py`, verified w
 - Porter & Kramer (2011), *Harvard Business Review*, 89(1–2), 62–77
 - Delmas & Burbano (2011), *California Management Review*, DOI: `10.1525/cmr.2011.54.1.64`
 - Wu, Zhang & Xie (2020), *Management Science*, DOI: `10.1287/mnsc.2019.3340`
+
+## Conclusion
+
+For the illustrative inputs used here, the choice of perspective changed the result: an endovascular interface that loses value for the payer (INMB $-$62{,}942$) becomes slightly positive once caregiver time and quality of life are counted ($+$5{,}525$). Low-cost communication aids were favourable from both sides, which supports offering them first. In the signalling model, honest commitment pays only when outside verification is likely enough ($p>0.311$). These thresholds come from assumed parameters. Cohort data on Korean survivors and their caregivers are needed before any of them can guide reimbursement.
+
+## AI-Assistance Disclosure
+
+In the revision of 26 December 2026, Claude (Anthropic) was used to check the bibliographic records against Crossref, and to draft the added source notes and conclusion.
