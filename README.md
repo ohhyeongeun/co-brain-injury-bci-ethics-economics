@@ -8,7 +8,7 @@
 [![Code License: MIT](https://img.shields.io/badge/Code-MIT-blue.svg)](LICENSE)
 
 - **Author:** Hyeon-Geun Oh (`오현근`)
-- **Affiliation:** Department of Cadastral Science, Cheongju University, Cheongju, Republic of Korea
+- **Affiliation:** Department of Land Management, College of Humanities and Social Sciences, Cheongju University, Cheongju, Republic of Korea
 - **ORCID:** [https://orcid.org/0009-0007-6327-2520](https://orcid.org/0009-0007-6327-2520)
 - **Version:** `0.2.0` (Open-Access Working Paper). The Zenodo record below still holds v0.1.0.
 - **Languages:** [English (original)](paper/paper.pdf) · [简体中文](paper/paper.zh.pdf) · [한국어 요약](PAPER.md)

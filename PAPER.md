@@ -1,7 +1,7 @@
 # Multidisciplinary Care, Brain–Computer Interfaces, and Corporate Ethics Economics in Carbon Monoxide-Induced Brain Injury
 
 **Author:** Hyeon-Geun Oh (오현근)  
-**Affiliation:** Department of Cadastral Science, Cheongju University, Cheongju, Republic of Korea  
+**Affiliation:** Department of Land Management, College of Humanities and Social Sciences, Cheongju University, Cheongju, Republic of Korea  
 **ORCID:** [https://orcid.org/0009-0007-6327-2520](https://orcid.org/0009-0007-6327-2520)  
 **Version:** `0.2.0` (Working Paper, December 2026)  
 **License:** `MIT` (code/model/scripts) · `CC-BY-4.0` (paper text/figures)
