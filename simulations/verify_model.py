@@ -211,6 +211,16 @@ def washing_deterrence_penalty(p: SignalingParams) -> float:
     return (p.reputational_gain_high - p.cheap_talk_cost) / p.audit_detection_prob
 
 
+def less_capable_commitment_payoff(p: SignalingParams, s_star: float = 1.2) -> float:
+    """Verifiable-commitment payoff of a less capable firm at the fixed signal."""
+    return p.reputational_gain_high - p.cost_opportunistic_type * s_star
+
+
+def washing_suboptimal_probability(p: SignalingParams, s_star: float = 1.2) -> float:
+    """Exposure probability above which washing is worse than commitment for a less capable firm."""
+    return (p.cost_opportunistic_type * s_star - p.cheap_talk_cost) / p.backlash_penalty
+
+
 # ---------------------------------------------------------------------------
 # Figure Generation
 # ---------------------------------------------------------------------------
@@ -342,9 +352,17 @@ def test_endovascular_result_is_fragile() -> None:
     assert np.isclose(evaluate_cea(at_breakeven)["inmb_usd"], 0.0, atol=1e-6)
 
 
-def test_baseline_audit_does_not_deter_washing_by_less_capable_firms() -> None:
+def test_less_capable_firm_prefers_commitment_at_baseline() -> None:
     sp = SignalingParams()
-    assert washing_payoff(sp) > 0.0
+    # Three-way comparison: commitment 3.40 > washing 3.35 > abstention 0.
+    assert np.isclose(less_capable_commitment_payoff(sp), 3.40)
+    assert np.isclose(washing_payoff(sp), 3.35)
+    assert less_capable_commitment_payoff(sp) > washing_payoff(sp) > 0.0
+    # Washing becomes the worse option above p = 0.644..., already cleared at baseline.
+    assert np.isclose(washing_suboptimal_probability(sp), 5.8 / 9.0)
+    assert sp.audit_detection_prob > washing_suboptimal_probability(sp)
+    # p >= 1.02 would only make washing loss-making outright; it is not
+    # needed to change the firm's choice.
     assert washing_deterrence_probability(sp) > 1.0
     f_min = washing_deterrence_penalty(sp)
     assert np.isclose(washing_payoff(replace(sp, backlash_penalty=f_min)), 0.0, atol=1e-9)
@@ -373,8 +391,10 @@ if __name__ == "__main__":
     print(f"Costly-signal incentive interval [s_min, s_max]: [{s_min:.3f}, {s_max:.3f}]")
     print(f"Critical audit probability p*: {p_star:.3f}")
     print(f"Washing payoff at baseline p: {washing_payoff(sp):.2f}")
-    print(f"Probability needed to deter washing: {washing_deterrence_probability(sp):.3f}")
-    print(f"Penalty needed to deter washing at baseline p: {washing_deterrence_penalty(sp):.2f}")
+    print(f"Less capable firm commitment payoff: {less_capable_commitment_payoff(sp):.2f}")
+    print(f"Probability above which washing is suboptimal for it: {washing_suboptimal_probability(sp):.3f}")
+    print(f"Probability needed to make washing loss-making outright: {washing_deterrence_probability(sp):.3f}")
+    print(f"Penalty needed to make washing loss-making at baseline p: {washing_deterrence_penalty(sp):.2f}")
     print("\n=== One-way sensitivity of societal INMB ===")
     for s in DEFAULT_SCENARIOS:
         r = sensitivity(s)

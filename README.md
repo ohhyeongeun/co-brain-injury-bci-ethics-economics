@@ -54,7 +54,7 @@ Key verified outputs (illustrative 5-year horizon, WTP = `$50,000`/QALY, 3% disc
 - **Open-Source AAC + IoT:** Societal INMB `+$48,485` (ICER `−$25,621`/QALY, dominant)
 - **Hybrid EEG + Eye-Track BCI:** Societal INMB `+$52,436` (ICER `−$7,249`/QALY, dominant)
 - **Endovascular BCI (Stentrode-class):** Payer INMB `−$62,942` → Societal INMB `+$5,525` (ICER `$46,452`/QALY). Turns negative without caregiver QALYs or below 1.78 saved hours a day
-- **CSR Signaling Game:** Critical third-party audit/exposure probability `p* = 0.311` above which a *capable* firm prefers a verifiable commitment. At the baseline penalty no probability deters washing by less capable firms.
+- **CSR Signaling Game:** Critical third-party audit/exposure probability `p* = 0.311` above which a *capable* firm prefers a verifiable commitment. A less capable firm also prefers commitment at the baseline (3.40 vs. 3.35 for washing), since baseline p = 0.65 already exceeds the 0.644 threshold at which washing becomes its worse option.
 
 ---
 

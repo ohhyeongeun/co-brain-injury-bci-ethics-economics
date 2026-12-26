@@ -16,7 +16,7 @@
 
 **방법.** 문헌 26편의 서술적 고찰에 5년 비용효과 모형과 신호 모형을 더했다. 모형의 입력값은 모두 가정이며 측정값이 아니다.
 
-**결과.** 검토한 BCI 연구 가운데 CO 뇌손상 환자를 포함한 것은 없었다. QALY당 5만 달러 기준에서 예시적 혈관내 BCI의 순편익(INMB)은 보험자 관점 −62,942달러에서 사회적 관점 +5,525달러로 바뀐다. 그러나 보호자 QALY를 빼면 −12,794달러가 되고, 하루 돌봄 절감 시간이 2.0시간에서 1.78시간 아래로만 줄어도 이득이 사라진다. 저비용 의사소통 보조기기는 시험한 모든 경우에 양수였다. 신호 모형에서 역량 있는 기업은 적발 확률이 $p^*=0.311$을 넘으면 검증 가능한 약속을 택하지만, 기준 벌칙에서는 적발 확률을 아무리 높여도 역량이 낮은 기업의 워싱을 막지 못한다.
+**결과.** 검토한 BCI 연구 가운데 CO 뇌손상 환자를 포함한 것은 없었다. QALY당 5만 달러 기준에서 예시적 혈관내 BCI의 순편익(INMB)은 보험자 관점 −62,942달러에서 사회적 관점 +5,525달러로 바뀐다. 그러나 보호자 QALY를 빼면 −12,794달러가 되고, 하루 돌봄 절감 시간이 2.0시간에서 1.78시간 아래로만 줄어도 이득이 사라진다. 저비용 의사소통 보조기기는 시험한 모든 경우에 양수였다. 신호 모형에서 역량 있는 기업은 적발 확률이 $p^*=0.311$을 넘으면 검증 가능한 약속을 택하고, 역량이 낮은 기업도 기준값에서는 약속 이익 3.40이 워싱 3.35보다 커서 약속을 택한다. 워싱이 차선이 되는 임계값은 약 0.644로, 기준 적발 확률 0.65가 이미 이를 넘는다.
 
 **의의.** 이런 기술의 급여를 논의하기 전에 CO 생존자와 보호자에게서 무엇을 먼저 측정해야 하는지를 보여 준다.
 
@@ -28,7 +28,7 @@
 
 **Methods.** A narrative review of 26 sources and two illustrative models. All model inputs are assumptions, not measurements.
 
-**Results.** None of the BCI studies reviewed enrolled patients with CO brain injury. At $50,000/QALY, an illustrative endovascular BCI moves from a payer INMB of −$62,942 to a societal INMB of +$5,525, but the gain disappears without caregiver QALYs (−$12,794) or if caregiver time saved falls from 2.0 to below 1.78 hours a day. Low-cost communication aids stay positive in every case tested. A capable firm prefers a verifiable commitment once the exposure probability exceeds *p\** = 0.311, but at the baseline penalty no exposure probability deters washing by less capable firms.
+**Results.** None of the BCI studies reviewed enrolled patients with CO brain injury. At $50,000/QALY, an illustrative endovascular BCI moves from a payer INMB of −$62,942 to a societal INMB of +$5,525, but the gain disappears without caregiver QALYs (−$12,794) or if caregiver time saved falls from 2.0 to below 1.78 hours a day. Low-cost communication aids stay positive in every case tested. A capable firm prefers a verifiable commitment once the exposure probability exceeds *p\** = 0.311, and a less capable firm also prefers the commitment at the baseline (3.40 against 3.35 for washing), because the baseline exposure probability already exceeds the 0.644 threshold at which washing becomes its worse option.
 
 **Significance.** The results identify what needs to be measured in CO survivors and caregivers before reimbursement is considered.
 
