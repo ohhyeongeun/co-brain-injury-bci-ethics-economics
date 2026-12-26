@@ -2,8 +2,8 @@ cff-version: 1.2.0
 title: "Multidisciplinary Care, Brain-Computer Interfaces, and Corporate Ethics Economics in Carbon Monoxide-Induced Brain Injury"
 message: "If you use this working paper, bibliography, or simulation code, please cite it as below. Dual-licensed: CC-BY-4.0 (paper text/figures) and MIT (code/models)."
 type: article
-version: "0.1.0"
-date-released: "2026-12-19"
+version: "0.2.0"
+date-released: "2026-12-26"
 authors:
   - family-names: Oh
     given-names: Hyeon-Geun
