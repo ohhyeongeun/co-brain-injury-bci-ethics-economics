@@ -1,0 +1,242 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xeCJK}
+\setCJKmainfont{Noto Serif CJK SC}
+\setCJKsansfont{Noto Sans CJK SC}
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\xeCJKsetup{AutoFakeSlant=true}
+\usepackage{graphicx,booktabs,array,xcolor,enumitem}
+\usepackage[font=small,labelfont=bf,skip=6pt]{caption}
+\usepackage[round]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=teal!55!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{xurl}
+\linespread{1.2}
+\setlength{\emergencystretch}{3em}
+\setlength{\parindent}{2em}
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\tablename}{表}
+\renewcommand{\figurename}{图}
+\renewcommand{\refname}{参考文献}
+
+\title{\textbf{一氧化碳中毒性脑损伤的多学科照护、脑机接口与企业伦理经济学：\\开放获取跨学科工作论文}}
+\author{吴贤根（Hyeon-Geun Oh）\\清州大学地籍学科，韩国清州\\ORCID: \href{https://orcid.org/0009-0007-6327-2520}{0009-0007-6327-2520}}
+\date{工作论文 v0.2.0（中文译本）\quad 2026 年 12 月}
+\begin{document}
+\maketitle
+\begin{abstract}
+\noindent\textbf{目的：}一氧化碳（CO）中毒可引起缺氧缺血性脑损伤和迟发性神经系统后遗症（delayed neurological sequelae，DNS；中文文献常称“迟发性脑病”），使部分幸存者遗留严重的运动、言语和执行功能障碍。本文提出三个问题：（1）哪些照护方式和辅助技术的证据可用于这些幸存者；（2）计入照护者效应后，脑机接口（brain--computer interface，BCI）的假定价值如何变化；（3）企业的辅助技术承诺在何种条件下比“伦理洗白”（ethics-washing）对其更有利。\textbf{方法：}对 26 篇文献作叙述性综述，并建立两个示意性模型：五年期成本效果模型和信号传递模型。所有模型输入均为假设值，而非测量值。\textbf{结果：}所综述的 BCI 研究均未纳入 CO 脑损伤患者。在每质量调整生命年（QALY）5 万美元的阈值下，示意性血管内 BCI 的增量净货币效益（INMB）从支付方视角的 $-62{,}942$ 美元变为社会视角的 $+5{,}525$ 美元；但若不计照护者 QALY（$-12{,}794$ 美元），或每日节省的照护时间由 2.0 小时降至 1.78 小时以下，这一收益即告消失。低成本沟通辅具在所检验的各种情形下均保持正值。在信号模型中，当暴露概率超过 $p^*=0.311$ 时，有能力的企业会选择可验证的承诺而非伦理洗白；但在基准惩罚水平下，任何暴露概率都不足以遏制能力较弱的企业进行洗白。\textbf{意义：}结果指明了在考虑将此类技术纳入报销之前，需要在 CO 中毒幸存者及其照护者中测量哪些变量。
+
+\medskip
+\noindent\textbf{教育用途声明：}本文是学术性综述和示意性经济分析，仅供教育与研究使用，不构成针对个人的医疗建议、诊断、治疗或精算指导。一切临床决策均须与具备资质的医疗专业人员共同作出。
+\end{abstract}
+\noindent\textbf{关键词：}一氧化碳中毒；迟发性神经系统后遗症；神经康复；脑机接口；辅助技术；质量调整生命年；照护者负担；创造共享价值；信号理论；伦理洗白
+
+\medskip
+\noindent\textit{本译本以英文版（\texttt{paper/paper.tex}）为准；如有出入，以英文版为准。}
+
+\section{引言}
+一氧化碳是燃料不完全燃烧产生的无色、无嗅、无味气体。据估计，全球累计发病率为每百万人 137 例，死亡率为每百万人 4.6 例；25 年间发病率保持稳定而死亡率下降。作者同时提醒，许多国家的原始数据并不可靠 \citep{mattiuzzi2020worldwide}。在韩国，一项依据人口普查和能源统计所作的重建研究估计，1951--2018 年间意外 CO 中毒约造成 65{,}000 人死亡，主要源于蜂窝煤取暖；该研究未计入故意暴露 \citep{kim2020trends}。
+
+对于严重脑损伤的幸存者，功能障碍往往不止于急性缺氧本身。肌强直、帕金森综合征、共济失调、痉挛、吞咽障碍以及认知与执行功能障碍，可使患者无法维持姿势、行走、说话或自主控制周围环境。与其支持相关的既有研究可分为三类：
+\begin{enumerate}
+\item \textbf{临床神经康复与支持性照护}：急性毒性的处置、DNS 风险分层，以及长期的物理、作业和言语治疗；
+\item \textbf{生物医学工程与神经技术}：无创脑电（EEG）及混合式 BCI、血管内与皮层内植入物、功能性电刺激（FES）、软体机器人、智能家居环境控制，以及开源增强与替代沟通（AAC）；
+\item \textbf{卫生经济学与企业伦理}：辅助技术为何可能报销不足，以及在何种治理条件下，企业的 CSR/ESG 承诺能够创造真正的共享价值，而不是流于表面的“无障碍洗白”。
+\end{enumerate}
+
+空白恰在三者之间。本文所用的康复综述针对的是整体获得性脑损伤；植入式 BCI 研究纳入的是肌萎缩侧索硬化（ALS）、原发性侧索硬化或脊髓损伤患者；经济学研究则以痴呆为对象。在这组文献中，我们没有发现测量 BCI 对 CO 中毒幸存者的效果或成本的研究。因此，本文讨论三个问题：
+\begin{enumerate}
+\item 哪些照护方式和辅助技术的证据可以合理地用于重度 CO 脑损伤，其局限何在？
+\item 计入照护者的时间和生活质量后，辅助技术的模型价值如何变化，这一变化对假设有多敏感？
+\item 可验证的企业承诺在何时比伦理洗白给企业带来更高收益，这一条件是否也能遏制洗白？
+\end{enumerate}
+
+\section{方法}
+\textbf{文献。}本文是叙述性综述，而非系统综述。文献按与三个问题的相关性选取，优先采用随机试验、Cochrane 综述和首次人体 BCI 研究。未注册检索方案，也未独立评定研究质量。在本版中，定量临床陈述已与所引论文的 PubMed 摘要核对，有关 SWITCH 研究的陈述还与其开放全文核对。
+
+\textbf{模型。}第~\ref{sec:models} 节给出两个分析模型。其输入是作者假定的数值，输出只表明这些假设的推论，不是对任何患者、产品或企业的估计。
+
+\textbf{数据与代码。}本文的全部代码、单元测试和图均可依 MIT 许可公开复现；正文和图以 CC-BY-4.0 发布。本仓库不含任何可识别患者身份的信息。
+
+\section{临床与康复概况}
+\subsection{病理生理与迟发性神经系统后遗症}
+CO 的毒性一方面来自典型的缺氧：CO 与血红蛋白高亲和力结合生成碳氧血红蛋白（COHb），使氧合血红蛋白解离曲线左移；另一方面来自下游的细胞损伤，包括线粒体细胞色素 $c$ 氧化酶受抑、血小板来源的一氧化氮被置换、过氧亚硝酸盐生成、氧化应激和免疫介导的神经炎症 \citep{rose2017carbon}。
+
+在神经病理学上，CO 易损害代谢需求高的区域，尤其是基底节（特别是双侧苍白球）、深部脑白质（半卵圆中心及脑室周围脱髓鞘）、胼胝体和海马 \citep{beppu2014role}。经过数日至数周的典型“假愈期”（在 \citealp{choi1983delayed} 的病例系列中为 2--40 天）后，患者可出现 DNS，表现为步态障碍、假性帕金森综合征、运动不能性缄默、大小便失禁和认知减退 \citep{choi1983delayed}。一项基于登记资料的观察性研究纳入 387 例韩国急性 CO 中毒患者，其中 26.9\% 在弥散加权磁共振成像（DWI）上有急性脑病灶，26.1\% 在出院后六周内发生 DNS；病灶与 DNS 独立相关（校正比值比 13.93，95\% CI 7.16--27.11）\citep{jeon2018acute}。
+
+DNS 并非总是永久性的。在 \citet{choi1983delayed} 随访两年的 36 例患者中，27 例（75\%）在一年内恢复。这对下文讨论的技术十分重要：在可能自发恢复的时期结束之前，不应考虑不可逆的植入。
+
+\subsection{急性期高压氧治疗：证据与异质性}
+标准处置强调立即脱离暴露环境，并给予高流量常压氧（NBO）以加速 COHb 清除。但在随机对照试验（RCT）中，高压氧治疗（HBOT）预防长期神经系统后遗症的作用并不一致：
+\begin{itemize}
+\item 在一项纳入 152 例患者的双盲 RCT 中，\citet{weaver2002hyperbaric} 发现，24 小时内三次 HBOT 显著降低了 6 周时的认知后遗症发生率（25.0\% 对 46.1\%，$p=0.007$），意向性治疗分析中 12 个月时亦然（$p=0.04$）。该试验在期中分析时提前终止，且对照组治疗前小脑功能障碍更为常见。
+\item 与此相反，两项法国 RCT 共纳入 385 例家庭 CO 中毒患者，未发现 HBOT 对一过性意识丧失者优于 NBO 的证据；在昏迷患者中，两次 HBOT 的结局差于一次 \citep{annane2011hyperbaric}。
+\item 一项 Cochrane 系统综述和 meta 分析汇总六项 RCT（$n=1{,}361$），认为现有试验不能确定 HBOT 是否减少不良神经结局（OR 0.78，95\% CI 0.54--1.12）。综述指出每项试验在设计或分析上都有缺陷，且两项阴性试验排除了重度中毒患者 \citep{buckley2011hyperbaric}。
+\end{itemize}
+从康复角度看，要点在于：急性期氧疗不能替代长期神经系统监测（尤其是暴露后最初 6--12 周），当运动和姿势缺陷持续存在时，也不能替代有组织的慢性期照护。
+
+\subsection{多学科神经康复与支持性照护}
+对于姿势、活动和沟通受损的重度获得性脑损伤（ABI）幸存者，规范的多学科康复是恢复功能和预防并发症的基石。\citet{turnerstokes2015multidisciplinary} 的 Cochrane 综述（19 项研究，$n=3{,}480$）发现，有强证据表明规范干预使中重度 ABI 患者获益，且强度更高的方案能更早带来功能改善；有中等证据表明持续的门诊治疗有助于维持这些改善。对无法行走的幸存者，支持性照护的核心包括：
+\begin{itemize}
+\item \textbf{物理与作业治疗：}肌张力和痉挛管理、被动及主动辅助关节活动度训练、坐姿与轮椅的生物力学适配，以及转移训练。
+\item \textbf{体位管理与压力性损伤预防：}对不能自行转移重心者定时翻身、使用减压支撑面并监测皮肤完整性。
+\item \textbf{吞咽障碍与呼吸道照护：}早期吞咽评估（床旁评估、电视透视吞咽检查或纤维内镜吞咽检查）、调整食物性状、代偿性体位和针对性吞咽康复，目的是减少吸入性肺炎、营养不良和脱水。我们未找到 CO 脑损伤方面的直接证据。在卒中领域，一项 Cochrane 综述（181 项试验，11{,}500 名参与者）发现，行为性吞咽干预可能减少胸部感染或肺炎，证据确定性低 \citep{wilkinson2026dysphagia}。
+\item \textbf{照护者支持与教育：}安全转移、沟通策略、喘息服务安排和预防倦怠的系统培训；家庭照护者承担了大部分长期功能支持。
+\end{itemize}
+
+\section{生物医学工程、辅助技术与 BCI 系统}
+当康复后运动通路仍严重受损时，辅助技术和 BCI 可为沟通、数字交互和环境控制提供不依赖肌肉的通道 \citep{wolpaw2002brain}。表~\ref{tab:bci_comparison} 概括了主要技术层级。
+
+\begin{table}[htbp]
+\centering
+\caption{重度运动障碍辅助技术与 BCI 方式比较（示意性转化评估）。资料来源：作者依据本节所引研究所作的评估。}
+\label{tab:bci_comparison}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.7cm}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{3.8cm}@{}}
+\toprule
+\textbf{方式} & \textbf{侵入性} & \textbf{主要信号/机制} & \textbf{转化成熟度} & \textbf{主要权衡} \\
+\midrule
+开源 AAC + 智能家居物联网 & 无创 & 注视、开关、语音、环境传感器 & 高（可立即居家使用） & 成本最低；依赖残余的注视或开关操作能力，或由照护者设置 \\
+\addlinespace
+EEG P300/SSVEP/混合眼动追踪 & 无创 & 头皮事件相关电位 \citep{farwell1988talking}、SSVEP、瞳孔与注视融合 & 中至高（居家试验；研究用商业产品） & 无手术风险；凝胶或干电极帽校准负担、疲劳、信息传输率较低 \\
+\addlinespace
+血管内 BCI（如 Stentrode） & 微创（导管） & 上矢状窦内静脉皮层脑电 \citep{mitchell2023assessment} & 早期临床（首次人体试验；\citealp{oxley2025journey}） & 无需开颅；4 例患者 12 个月内无严重不良事件；需抗血栓方案，密度低于阵列电极 \\
+\addlinespace
+皮层内阵列（如 BrainGate 类） & 有创（开颅） & 皮层单/多单元放电 \citep{willett2021high,willett2023speech} & 实验/研究阶段 & 解码速度最高（言语 62 词/分）；手术风险、长期信号漂移、每日重新校准 \\
+\addlinespace
+具身 FES + 软体机器人/外骨骼 & 无创/可穿戴 & 体表 FES + 机器人外骨骼 \citep{kirtas2026tongue} & 中（临床康复中心） & 辅助抓握和姿势；穿戴负担、执行器成本、肌肉疲劳 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{无创与混合式 BCI}
+自 \citet{farwell1988talking} 展示 P300 事件相关电位拼写器以来，无创 EEG-BCI（包括 P300、稳态视觉诱发电位 SSVEP 和感觉运动节律运动想象）提供了无手术风险的沟通原型 \citep{wolpaw2002brain}。但在实际居家使用中，纯 EEG 系统受限于较低的信息传输率（ITR）、电极准备工作、环境电噪声和使用者疲劳。将 EEG 与摄像头眼动追踪相结合的混合架构，可减少误触发（即“点石成金”问题，Midas touch），并在残余眼动控制尚存时提高稳健性。因此，对意识和视觉注视能力尚存的幸存者，混合式无创系统是近期较为可行的选择。这是我们的推断；我们未找到针对 CO 脑损伤的试验。
+
+\subsection{微创与皮层内 BCI}
+近年的首次人体研究拓展了植入式 BCI 的能力。在血管内 Stentrode 经静脉置入上矢状窦的首次人体 SWITCH 研究中，\citet{mitchell2023assessment} 观察到，四例重度上肢瘫痪的植入患者在 12 个月内未发生严重不良事件、血管闭塞或装置移位。该研究纳入的是 ALS 或原发性侧索硬化患者。患者平均选择准确率达 93.9\%，每分钟输入 16.6 个正确字符，但所用系统由眼动追踪移动光标，BCI 仅提供点击。因此，这些数字描述的是需要保留注视控制能力的混合系统，而不是单独的 BCI。就长期转化而言，关键权衡在于避免开颅与空间记录密度受限之间 \citep{oxley2025journey}。
+
+相比之下，穿透式皮层内微电极阵列的带宽高得多。\citet{willett2021high} 解码了一名脊髓损伤瘫痪参与者尝试书写的动作，速度达每分钟 90 个字符；\citet{willett2023speech} 在一名 ALS 参与者中展示了每分钟 62 词的言语神经假体（50 词词汇表的词错误率为 9.1\%，125{,}000 词词汇表为 23.8\%）。然而，皮层内系统仍受手术风险、长期信号漂移、解码器重新校准负担和高单价的限制。重要的是，CO 脑损伤造成的是异质性的基底节和弥漫性白质损伤，而非单纯的脊髓离断，因此在外推 ALS 或脊髓损伤队列的结果之前，必须逐例筛查适用性。
+
+\subsection{具身辅助系统与开放基础设施}
+仅有沟通并不能解决姿势支撑、抓握或日常生活活动的问题。功能性电刺激、软体机器人手套和混合外骨骼针对的正是这些需求；例如，用于颈髓损伤患者手功能的舌控 FES-机器人外骨骼 \citep{kirtas2026tongue}。作为高成本硬件的补充，低成本智能家居物联网控制和开源 AAC 软件架构可能降低初始费用，使家庭在植入装置仍处于研究阶段时，即可使用模块化的沟通和环境控制手段。
+
+\section{卫生经济学与企业伦理信号}
+\subsection{疾病负担、照护时间与报销缺口}
+从医疗支付方视角所作的经济评价会遗漏非正式照护者的负担。但计入这一负担并不保证结果有利。在 ATTILA 随机试验（495 名痴呆患者）中，与基本方案相比，全套辅助技术与远程照护既未显著推迟入住照护机构的时间，也未减轻照护者的负担、抑郁或焦虑，并且在第 104 周时参与者自评 QALY \emph{减少}了 0.105；代理人评定的 QALY 则无差异 \citep{gathercole2021assistive}。这一证据不支持“辅助技术能减轻照护者负担”的预设，而该预设正是下文模型 A 的驱动因素。另一方面，一项关于痴呆非药物干预的系统综述发现，39 项研究中有 11 项显示出较高的成本效果，其中包括一些多组分方案和面向照护者的方案 \citep{guzzon2023value}。两项文献均以痴呆为对象，将其用于 CO 脑损伤是本文的假设。
+
+本文未审查韩国或其他地区的辅助技术报销规则，因此不就哪些装置目前可获报销作出论断。模型 A 考察的是更窄的问题：若照护时间得以节省并按影子工资计价，结果会改变多少。
+
+\subsection{企业伦理、创造共享价值与防范伦理洗白的信号}
+由于公共支付方对新兴辅助神经技术反应较慢，私营企业和企业基金会往往成为早期资助者、开源赞助者或硬件捐赠者。战略营销研究把交易性的善因营销 \citep{varadarajan1988cause} 与\emph{创造共享价值}（CSV）区分开来，后者指企业使核心研发、产品无障碍和生态建设与社会需求相一致 \citep{porter2011creating}。
+
+然而，企业与利益相关者（患者、监管者、投资者和工程人才）之间的信息不对称会诱发“伦理洗白”或“无障碍洗白”。这与漂绿类似，即企业实际表现不佳却作正面宣传 \citep{delmas2011drivers,wu2020bad}。依据 \citet{spence1973job} 的信号理论及其在管理学研究中的综合 \citep{connelly2011signaling}，企业的辅助技术承诺只有同时具备\emph{可观察}和\emph{难以低成本模仿}两个条件，才是关于伦理能力和研发人才友好度的\emph{可信}信号，例如以 MIT/CC 许可发布开源软硬件、资助独立的临床可用性评估，或提供透明的长期装置维护，而不是一次性的新闻稿式捐赠。
+
+\section{定量示意模型与核算}
+\label{sec:models}为使经济和伦理阈值明确且可复现，我们在 \texttt{simulations/\allowbreak{}verify\_\allowbreak{}model.\allowbreak{}py} 中实现了两个程式化分析模型（以 \texttt{pytest} 作单元测试）。所有参数值都是公开的示意性假设，而非经验性临床估计。
+
+\subsection{模型 A：计入照护时间节省的 QALY 加权成本效果}
+设评价期 $T=5$ 年，年贴现率 $r=0.03$，年金现值系数为 $A(r,T)=\frac{1-(1+r)^{-T}}{r}$。某辅助方式的初始成本为 $C_0$，年维护成本为 $m$，每日节省照护时间 $h_c$，按影子工资 $w_c$ 计价，患者和照护者的年增量 QALY 分别为 $\Delta q_p$ 和 $\Delta q_c$。在支付意愿阈值 $\lambda=50{,}000$ 美元/QALY 下，社会视角的增量净货币效益（INMB）为：
+\begin{equation}
+\text{INMB}_{\text{soc}} = \lambda \, A(r, T)\, (\Delta q_p + \Delta q_c) - \Big[C_0 + A(r, T)\, (m - 365\, h_c\, w_c)\Big].
+\end{equation}
+令 $\text{INMB}_{\text{soc}}=0$，得到盈亏平衡初始成本 $C_0^*$：
+\begin{equation}
+C_0^* = A(r, T)\Big[\lambda(\Delta q_p + \Delta q_c) + 365\, h_c\, w_c - m\Big].
+\end{equation}
+
+表~\ref{tab:cea_results} 和图~\ref{fig:cea_inmb} 汇总了模型输出。在这些假设下，计入照护时间节省（$w_c=15$ 美元/小时）和照护者 QALY 后，开源 AAC + 物联网（增量成本效果比 ICER $=-25{,}621$ 美元/QALY）与混合 EEG + 眼动追踪 BCI（ICER $=-7{,}249$ 美元/QALY）均成为\emph{占优}方案（成本更低且效果更好）。示意性血管内 BCI 由支付方视角的损失（INMB $=-62{,}942$ 美元）转为社会视角的收益（INMB $=+5{,}525$ 美元）；皮层内言语/运动 BCI 则仍高于 50{,}000 美元/QALY 的阈值，除非初始成本降至 $C_0^*=101{,}395$ 美元以下。
+
+\begin{table}[htbp]
+\centering
+\caption{$\lambda=50{,}000$ 美元/QALY 时的五年期示意性成本效果结果（$r=0.03$，$w_c=15$ 美元/小时）。由 \texttt{simulations/\allowbreak{}verify\_\allowbreak{}model.\allowbreak{}py} 计算。资料来源：作者模型。}
+\label{tab:cea_results}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& \textbf{支付方} & \textbf{社会} & \textbf{社会 ICER} & \textbf{盈亏平衡} \\
+\textbf{辅助方式} & \textbf{INMB（美元）} & \textbf{INMB（美元）} & \textbf{（美元/QALY）} & \textbf{$C_0^*$（美元）} \\
+\midrule
+开源 AAC + 物联网 & 19,267 & 48,485 & $-$25,621 & 50,285 \\
+混合 EEG + 眼动追踪 BCI & 10,899 & 52,436 & $-$7,249 & 64,436 \\
+血管内 BCI（Stentrode 类） & $-$62,942 & 5,525 & 46,452 & 100,525 \\
+皮层内言语/运动 BCI & $-$141,681 & $-$58,605 & 80,468 & 101,395 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{../simulations/figures/fig1_cea_inmb.zh.png}
+\caption{各层级辅助技术的五年期示意性增量净货币效益（INMB）：狭义医疗支付方视角与计入照护时间节省及照护者 QALY 的社会视角之比较。资料来源：作者模型。}
+\label{fig:cea_inmb}
+\end{figure}
+
+表~\ref{tab:sens} 显示了结果对假定收益的依赖程度。血管内 BCI 的社会收益相对于其输入而言很小：若去除照护者 QALY、未节省照护时间，或患者 QALY 增益减半，该收益即转为负值；当每日节省时间由 2.0 小时降至 1.78 小时，收益归零。两种低成本方案在三种情形下均保持正值。
+
+\begin{table}[htbp]
+\centering
+\caption{改变单一假定收益时五年期社会 INMB（美元）的单因素敏感性。资料来源：作者模型。}
+\label{tab:sens}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+& & \textbf{无照护者} & \textbf{未节省} & \textbf{患者 QALY} \\
+\textbf{辅助方式} & \textbf{基准情形} & \textbf{QALY} & \textbf{照护时间} & \textbf{增益减半} \\
+\midrule
+开源 AAC + 物联网 & 48,485 & 39,326 & 28,426 & 37,036 \\
+混合 EEG + 眼动追踪 BCI & 52,436 & 40,987 & 22,348 & 35,263 \\
+血管内 BCI（Stentrode 类） & 5,525 & $-$12,794 & $-$44,623 & $-$24,244 \\
+皮层内言语/运动 BCI & $-$58,605 & $-$81,504 & $-$118,783 & $-$95,243 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{模型 B：Spence 式企业社会责任信号}
+考虑一家企业在以下三者之间选择：不作为（收益为 $0$）；以成本 $c_w$ 进行廉价的伦理洗白；或投入强度为 $s$ 的可验证且高成本的辅助技术承诺（如开源工具加独立审计）。若企业被视为真诚，其声誉与人才收益为 $B>0$；在洗白被揭露之前，受众会信以为真。廉价洗白以概率 $p$ 被揭露，并招致反噬惩罚 $F$。执行成本满足单交叉条件 $c_H<c_L$（真正有能力的企业边际成本低于投机模仿者）。对下列区间内的任一 $s$，有能力的企业可从高成本信号中获益，而能力较弱的企业无法从模仿\emph{该信号}中获益：
+\begin{equation}
+s_{\min} = \max\!\left(0,\, \frac{B - p F}{c_L}\right) \le s \le \frac{B}{c_H} = s_{\max}.
+\end{equation}
+对固定的可验证承诺 $s^*=1.2$，使有能力的企业从承诺中所得高于伦理洗白的最低第三方审计/暴露概率 $p^*$ 为：
+\begin{equation}
+p^* = \frac{c_H s^* - c_w}{F}.
+\end{equation}
+在基准参数（$B=10.0$，$p=0.65$，$F=9.0$，$c_H=3.0$，$c_L=5.5$，$c_w=0.8$）下，区间为 $[s_{\min},s_{\max}]=[0.755,3.333]$，临界审计概率为 $p^*=0.311$（图~\ref{fig:signaling}）。
+
+这并不意味着诚实企业与不诚实企业完全分离。该区间排除了对高成本信号的模仿，但能力较弱的企业仍可选择洗白，其基准期望收益为 $B-pF-c_w=3.35>0$。只有当
+\begin{equation}
+p \ge \frac{B - c_w}{F} = 1.02
+\end{equation}
+时洗白才无利可图，而任何概率都无法满足这一条件；或者在 $p=0.65$ 时，惩罚须由 $F=9.0$ 提高到至少 $14.15$。因此，在本模型中，仅靠验证能改变有能力企业的选择，而要遏制其他企业还需要更重的惩罚。开放许可、独立临床登记和公开的可用性基准可能提高 $p$；实践中是否如此，本文未作检验。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\textwidth]{../simulations/figures/fig2_signaling_equilibrium.zh.png}
+\caption{不同第三方验证概率 $p$ 下，廉价伦理洗白与可信开源 CSR 承诺（$s^*=1.2$）的企业期望净收益。当 $p$ 高于 $p^*=0.311$ 时，有能力的企业从承诺中获益更多。资料来源：作者模型。}
+\label{fig:signaling}
+\end{figure}
+
+\section{局限与政策含义}
+本文是叙述性综合与示意性阈值模型的结合，不含 meta 分析、临床试验或企业层面数据。有四点局限需要强调。第一，BCI 证据来自 ALS、原发性侧索硬化或脊髓损伤患者；CO 脑损伤往往同时影响认知和运动，因此不能预设患者有能力使用 BCI。第二，模型 A 中的照护者收益是假设的，而本文所引的唯一一项辅助技术随机试验在痴呆中未发现此类收益。第三，多数文献只核对到摘要，而非全文。第四，表~\ref{tab:bci_comparison} 中关于技术成熟度的陈述是作者的判断。在为报销政策提供依据之前，模型 A 和模型 B 的参数应以各国的 CO 损伤队列数据（如韩国国民健康保险公团的理赔数据和照护者时间使用的纵向日志）加以校准。
+
+尽管如此，本文提出三项优先事项供讨论：
+\begin{enumerate}
+\item \textbf{分层配置辅助技术：}在升级到高成本 BCI 硬件之前，先将标准多学科康复和吞咽障碍、压力性损伤预防，与可立即使用的低成本开源 AAC 和智能家居物联网相结合。
+\item \textbf{纳入照护者的卫生技术评估（HTA）：}在重度运动障碍的 HTA 中，计入节省的非正式照护时间以及照护者 EQ-5D/QALY 的溢出效应。
+\item \textbf{以验证为支撑的 CSR 治理：}鼓励辅助技术的企业赞助者采用开放许可、可复现基准和第三方结果审计，使利益相关者能够区分真正的共享价值与无障碍洗白。
+\end{enumerate}
+
+\section{结论}
+本文探讨了能为重度 CO 脑损伤幸存者提供什么、照护者效应如何改变辅助技术的模型价值，以及可验证的企业承诺何时优于伦理洗白。多学科康复的证据最强，尽管这些证据来自一般获得性脑损伤。所综述的 BCI 研究均未纳入 CO 中毒幸存者。在成本模型中，低成本沟通辅具在所检验的每一假设下均属有利，支持优先尝试。血管内 BCI 只有在计入照护者收益时才略显有利（$+5{,}525$ 美元，支付方视角为 $-62{,}942$ 美元），而假设的小幅变动即可逆转这一结果。在信号模型中，当 $p>0.311$ 时，有能力的企业偏好可验证承诺而非洗白；但在基准暴露概率下，要遏制能力较弱的企业，惩罚还须至少达到 14.15。
+
+本文的贡献在于指明哪些未知量最为重要：实际节省的照护时间、照护者和患者的生活质量，以及 CO 中毒幸存者使用 BCI 的能力。下一步是在韩国幸存者及其照护者队列中加以测量。在此之前，这些阈值都不应用于指导报销或个体治疗决策。
+
+\section*{致谢与 AI 辅助声明}
+本文不含任何可识别患者身份的信息。撰写过程中，AI 研究与写作助手协助了文献检索筛选、BibTeX 格式整理、Python 模拟搭建和 LaTeX 起草。所有引用文献均已与已发表的书目元数据（DOI/PMID/期刊记录）核对，模拟模型已在本地运行并通过单元测试；作者对全部学术内容和解释负完全责任。
+
+\medskip\noindent 在 2026 年 12 月 26 日的修订中，使用 Claude（Anthropic）将书目记录与 Crossref 核对，将临床陈述与 PubMed 摘要比对，增加敏感性分析并更正模型 B，起草修订段落，并制作本中文译本。
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}

@@ -10,7 +10,8 @@
 - **Author:** Hyeon-Geun Oh (`오현근`)
 - **Affiliation:** Department of Cadastral Science, Cheongju University, Cheongju, Republic of Korea
 - **ORCID:** [https://orcid.org/0009-0007-6327-2520](https://orcid.org/0009-0007-6327-2520)
-- **Version:** `0.1.0` (Open-Access Working Paper)
+- **Version:** `0.2.0` (Open-Access Working Paper). The Zenodo record below still holds v0.1.0.
+- **Languages:** [English (original)](paper/paper.pdf) · [简体中文](paper/paper.zh.pdf) · [한국어 요약](PAPER.md)
 - **License:** Dual license — **MIT** for code/models/scripts (`simulations/`) · **CC-BY-4.0** for paper text & figures (`paper/`, `PAPER.md`, `README.md`, `submission/`, `simulations/figures/`)
 
 > **Educational & Non-Clinical Disclaimer / 의학적 면책 고지**  
@@ -24,15 +25,16 @@
 ```text
 .
 ├── paper/
-│   ├── paper.tex              # Full LaTeX manuscript (26 verified citations)
-│   └── references.bib         # Verified BibTeX bibliography (DOIs/PMIDs)
+│   ├── paper.tex              # Full LaTeX manuscript (English original)
+│   ├── paper.zh.tex           # Chinese translation (build with XeLaTeX)
+│   └── references.bib         # BibTeX bibliography, 26 entries (DOIs/PMIDs)
 ├── simulations/
 │   ├── verify_model.py        # Reproducible CEA + CSR signaling model & pytest suite
 │   └── figures/               # Generated PNG figures (run verify_model.py to rebuild)
 ├── submission/
 │   └── PREPRINT_CHECKLIST.md  # AI-assistance disclosure & Zenodo/OSF/medRxiv notes
 ├── PAPER.md                   # Web-readable paper with Korean abstract/summary
-├── CITATION.cff               # Citation File Format (v0.1.0)
+├── CITATION.cff               # Citation File Format (v0.2.0)
 ├── LICENSE                    # Dual MIT + CC-BY-4.0 notice
 ├── .gitignore
 └── README.md
@@ -44,15 +46,15 @@
 
 ```bash
 python3 -m pip install numpy matplotlib pytest
-python3 simulations/verify_model.py
+python3 simulations/verify_model.py        # add --zh for the Chinese figures
 pytest -v simulations/verify_model.py
 ```
 
 Key verified outputs (illustrative 5-year horizon, WTP = `$50,000`/QALY, 3% discount rate, caregiver shadow wage = `$15`/hr):
 - **Open-Source AAC + IoT:** Societal INMB `+$48,485` (ICER `−$25,621`/QALY, dominant)
 - **Hybrid EEG + Eye-Track BCI:** Societal INMB `+$52,436` (ICER `−$7,249`/QALY, dominant)
-- **Endovascular BCI (Stentrode-class):** Payer INMB `−$62,942` → Societal INMB `+$5,525` (ICER `$46,452`/QALY)
-- **CSR Signaling Game:** Critical third-party audit/exposure probability `p* = 0.311` separating credible open-source CSR from cheap ethics-washing.
+- **Endovascular BCI (Stentrode-class):** Payer INMB `−$62,942` → Societal INMB `+$5,525` (ICER `$46,452`/QALY). Turns negative without caregiver QALYs or below 1.78 saved hours a day
+- **CSR Signaling Game:** Critical third-party audit/exposure probability `p* = 0.311` above which a *capable* firm prefers a verifiable commitment. At the baseline penalty no probability deters washing by less capable firms.
 
 ---
 

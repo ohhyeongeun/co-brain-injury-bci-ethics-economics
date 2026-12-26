@@ -7,12 +7,14 @@ theoretical threshold exploration (not patient-level clinical or actuarial estim
 
 Usage:
     python3 simulations/verify_model.py        # Generate figures and print summary table
+    python3 simulations/verify_model.py --zh   # Also draw the Chinese figures
     pytest simulations/verify_model.py         # Run analytical verification assertions
 """
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+import sys
+from dataclasses import dataclass, replace
 from pathlib import Path
 from typing import Tuple
 
@@ -93,6 +95,23 @@ def breakeven_upfront_cost(
         + (params.annual_qaly_gain_caregiver if include_caregiver else 0.0)
     ) * af
     return wtp_per_qaly * total_qaly + (annual_cg_savings - params.annual_maint_cost_usd) * af
+
+
+def sensitivity(params: AssistiveTechParams, wtp_per_qaly: float = 50_000.0) -> dict[str, float]:
+    """Societal INMB when one assumed benefit is removed or halved, and break-even hours."""
+    def inmb(**changes: float) -> float:
+        return evaluate_cea(replace(params, **changes), wtp_per_qaly=wtp_per_qaly)["inmb_usd"]
+
+    base = inmb()
+    af = pv_factor(params.discount_rate, params.horizon_years)
+    per_hour = af * 365.0 * params.caregiver_hourly_shadow_wage_usd
+    return {
+        "base": base,
+        "no_caregiver_qaly": inmb(annual_qaly_gain_caregiver=0.0),
+        "no_caregiver_hours": inmb(caregiver_hours_saved_per_day=0.0),
+        "half_patient_qaly": inmb(annual_qaly_gain_patient=params.annual_qaly_gain_patient / 2.0),
+        "breakeven_hours": params.caregiver_hours_saved_per_day - base / per_hour,
+    }
 
 
 DEFAULT_SCENARIOS: Tuple[AssistiveTechParams, ...] = (
@@ -177,32 +196,71 @@ def critical_audit_probability(p: SignalingParams, s_star: float = 1.2) -> float
     return (p.cost_genuine_type * s_star - p.cheap_talk_cost) / p.backlash_penalty
 
 
+def washing_payoff(p: SignalingParams) -> float:
+    """Expected net payoff of ethics-washing at the baseline exposure probability."""
+    return p.reputational_gain_high - p.audit_detection_prob * p.backlash_penalty - p.cheap_talk_cost
+
+
+def washing_deterrence_probability(p: SignalingParams) -> float:
+    """Exposure probability at which washing stops beating abstention (may exceed 1)."""
+    return (p.reputational_gain_high - p.cheap_talk_cost) / p.backlash_penalty
+
+
+def washing_deterrence_penalty(p: SignalingParams) -> float:
+    """Penalty F at which washing stops beating abstention at the baseline probability."""
+    return (p.reputational_gain_high - p.cheap_talk_cost) / p.audit_detection_prob
+
+
 # ---------------------------------------------------------------------------
 # Figure Generation
 # ---------------------------------------------------------------------------
 
-def generate_figures(output_dir: Path) -> None:
+ZH = {
+    "Open-Source AAC + IoT": "开源 AAC + 物联网",
+    "Hybrid EEG + Eye-Track BCI": "混合 EEG + 眼动追踪 BCI",
+    "Endovascular BCI": "血管内 BCI",
+    "Intracortical Speech/Motor BCI": "皮层内言语/运动 BCI",
+    "Payer Perspective (Patient QALYs only)": "支付方视角（仅患者 QALY）",
+    "Societal Perspective (+ Caregiver Time & QALYs)": "社会视角（+ 照护时间与照护者 QALY）",
+    "5-Year Incremental Net Monetary Benefit (USD thousands)": "五年期增量净货币效益（千美元）",
+    "Illustrative 5-Year INMB at WTP = $50,000 / QALY (3% Discount Rate)": "五年期示意性 INMB（阈值 5 万美元/QALY，贴现率 3%）",
+    "Cheap Ethics-Washing (low verifiable cost)": "廉价伦理洗白（可验证成本低）",
+    "Credible Commitment (open-source + audited)": "可信承诺（开源 + 审计）",
+    "Critical Audit Prob. p* = 0.31": "临界审计概率 p* = 0.31",
+    "Third-Party Verification / Exposure Probability (p)": "第三方验证/暴露概率（p）",
+    "Expected Firm Net Payoff (normalized units)": "企业期望净收益（标准化单位）",
+    "CSR Signaling Game: Credible Assistive-Tech Investment vs. Ethics-Washing": "CSR 信号博弈：可信辅助技术投入与伦理洗白",
+}
+
+
+def generate_figures(output_dir: Path, lang: str = "en") -> None:
+    """Draw both figures; lang="zh" writes *.zh.png and needs the Noto Sans CJK SC font."""
+    tr = (lambda text: ZH[text]) if lang == "zh" else (lambda text: text)
+    suffix = ".zh.png" if lang == "zh" else ".png"
+    if lang == "zh":
+        plt.rcParams["font.family"] = ["Noto Sans CJK SC", "Noto Sans CJK JP"]
+        plt.rcParams["axes.unicode_minus"] = False
     output_dir.mkdir(parents=True, exist_ok=True)
 
     # Figure 1: Cost-Effectiveness INMB Comparison
-    labels = [s.name.replace(" (e.g., Stentrode-class)", "") for s in DEFAULT_SCENARIOS]
+    labels = [tr(s.name.replace(" (e.g., Stentrode-class)", "")) for s in DEFAULT_SCENARIOS]
     inmb_payer = [evaluate_cea(s, wtp_per_qaly=50_000.0, include_caregiver=False)["inmb_usd"] / 1_000.0 for s in DEFAULT_SCENARIOS]
     inmb_societal = [evaluate_cea(s, wtp_per_qaly=50_000.0, include_caregiver=True)["inmb_usd"] / 1_000.0 for s in DEFAULT_SCENARIOS]
 
     x = np.arange(len(labels))
     width = 0.36
     fig, ax = plt.subplots(figsize=(9.2, 4.8), dpi=200)
-    ax.bar(x - width / 2, inmb_payer, width, label="Payer Perspective (Patient QALYs only)", color="#5B7C99")
-    ax.bar(x + width / 2, inmb_societal, width, label="Societal Perspective (+ Caregiver Time & QALYs)", color="#2E7D6F")
+    ax.bar(x - width / 2, inmb_payer, width, label=tr("Payer Perspective (Patient QALYs only)"), color="#5B7C99")
+    ax.bar(x + width / 2, inmb_societal, width, label=tr("Societal Perspective (+ Caregiver Time & QALYs)"), color="#2E7D6F")
     ax.axhline(0, color="#333333", linewidth=0.9, linestyle="--")
-    ax.set_ylabel("5-Year Incremental Net Monetary Benefit (USD thousands)")
-    ax.set_title("Illustrative 5-Year INMB at WTP = $50,000 / QALY (3% Discount Rate)")
+    ax.set_ylabel(tr("5-Year Incremental Net Monetary Benefit (USD thousands)"))
+    ax.set_title(tr("Illustrative 5-Year INMB at WTP = $50,000 / QALY (3% Discount Rate)"))
     ax.set_xticks(x)
     ax.set_xticklabels(labels, rotation=12, ha="right", fontsize=9)
     ax.legend(frameon=False, loc="best")
     ax.grid(axis="y", alpha=0.25)
     fig.tight_layout()
-    fig.savefig(output_dir / "fig1_cea_inmb.png")
+    fig.savefig(output_dir / ("fig1_cea_inmb" + suffix))
     plt.close(fig)
 
     # Figure 2: CSR Signaling Equilibrium
@@ -212,18 +270,18 @@ def generate_figures(output_dir: Path) -> None:
     p_star = critical_audit_probability(sp, s_star=1.2)
 
     fig, ax = plt.subplots(figsize=(8.6, 4.6), dpi=200)
-    ax.plot(p_grid, payoff_wash, label="Cheap Ethics-Washing (low verifiable cost)", color="#B85042", linewidth=2.2)
-    ax.plot(p_grid, payoff_cred, label="Credible Commitment (open-source + audited)", color="#2E7D6F", linewidth=2.2)
-    ax.axvline(p_star, color="#444444", linestyle=":", linewidth=1.4, label=f"Critical Audit Prob. p* = {p_star:.2f}")
+    ax.plot(p_grid, payoff_wash, label=tr("Cheap Ethics-Washing (low verifiable cost)"), color="#B85042", linewidth=2.2)
+    ax.plot(p_grid, payoff_cred, label=tr("Credible Commitment (open-source + audited)"), color="#2E7D6F", linewidth=2.2)
+    ax.axvline(p_star, color="#444444", linestyle=":", linewidth=1.4, label=tr(f"Critical Audit Prob. p* = {p_star:.2f}"))
     ax.fill_between(p_grid, payoff_wash, payoff_cred, where=(p_grid >= p_star), color="#2E7D6F", alpha=0.10)
     ax.fill_between(p_grid, payoff_wash, payoff_cred, where=(p_grid < p_star), color="#B85042", alpha=0.10)
-    ax.set_xlabel("Third-Party Verification / Exposure Probability (p)")
-    ax.set_ylabel("Expected Firm Net Payoff (normalized units)")
-    ax.set_title("CSR Signaling Game: Credible Assistive-Tech Investment vs. Ethics-Washing")
+    ax.set_xlabel(tr("Third-Party Verification / Exposure Probability (p)"))
+    ax.set_ylabel(tr("Expected Firm Net Payoff (normalized units)"))
+    ax.set_title(tr("CSR Signaling Game: Credible Assistive-Tech Investment vs. Ethics-Washing"))
     ax.legend(frameon=False, loc="lower left", fontsize=8.8)
     ax.grid(alpha=0.25)
     fig.tight_layout()
-    fig.savefig(output_dir / "fig2_signaling_equilibrium.png")
+    fig.savefig(output_dir / ("fig2_signaling_equilibrium" + suffix))
     plt.close(fig)
 
 
@@ -274,9 +332,29 @@ def test_high_audit_probability_deters_ethics_washing() -> None:
     assert cred[1] > wash[1]
 
 
+def test_endovascular_result_is_fragile() -> None:
+    s = sensitivity(DEFAULT_SCENARIOS[2])
+    assert s["base"] > 0.0
+    assert s["no_caregiver_qaly"] < 0.0
+    assert s["no_caregiver_hours"] < 0.0
+    assert s["half_patient_qaly"] < 0.0
+    at_breakeven = replace(DEFAULT_SCENARIOS[2], caregiver_hours_saved_per_day=s["breakeven_hours"])
+    assert np.isclose(evaluate_cea(at_breakeven)["inmb_usd"], 0.0, atol=1e-6)
+
+
+def test_baseline_audit_does_not_deter_washing_by_less_capable_firms() -> None:
+    sp = SignalingParams()
+    assert washing_payoff(sp) > 0.0
+    assert washing_deterrence_probability(sp) > 1.0
+    f_min = washing_deterrence_penalty(sp)
+    assert np.isclose(washing_payoff(replace(sp, backlash_penalty=f_min)), 0.0, atol=1e-9)
+
+
 if __name__ == "__main__":
     out = Path(__file__).resolve().parent / "figures"
     generate_figures(out)
+    if "--zh" in sys.argv:
+        generate_figures(out, lang="zh")
     print("=== Illustrative 5-Year CEA Results (WTP = $50,000 / QALY, 3% discount) ===")
     for s in DEFAULT_SCENARIOS:
         p = evaluate_cea(s, include_caregiver=False)
@@ -292,6 +370,13 @@ if __name__ == "__main__":
     s_min, s_max = separating_signal_bounds(sp)
     p_star = critical_audit_probability(sp, s_star=1.2)
     print(f"\n=== CSR Signaling Equilibrium ===")
-    print(f"Separating signal interval [s_min, s_max]: [{s_min:.3f}, {s_max:.3f}]")
+    print(f"Costly-signal incentive interval [s_min, s_max]: [{s_min:.3f}, {s_max:.3f}]")
     print(f"Critical audit probability p*: {p_star:.3f}")
+    print(f"Washing payoff at baseline p: {washing_payoff(sp):.2f}")
+    print(f"Probability needed to deter washing: {washing_deterrence_probability(sp):.3f}")
+    print(f"Penalty needed to deter washing at baseline p: {washing_deterrence_penalty(sp):.2f}")
+    print("\n=== One-way sensitivity of societal INMB ===")
+    for s in DEFAULT_SCENARIOS:
+        r = sensitivity(s)
+        print(f"- {s.name:40s} | " + " | ".join(f"{k}: {v:,.2f}" for k, v in r.items()))
     print(f"Saved figures to: {out}")

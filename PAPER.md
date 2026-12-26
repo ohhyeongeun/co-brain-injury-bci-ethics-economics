@@ -3,7 +3,7 @@
 **Author:** Hyeon-Geun Oh (오현근)  
 **Affiliation:** Department of Cadastral Science, Cheongju University, Cheongju, Republic of Korea  
 **ORCID:** [https://orcid.org/0009-0007-6327-2520](https://orcid.org/0009-0007-6327-2520)  
-**Version:** `0.1.0` (Working Paper, December 2026)  
+**Version:** `0.2.0` (Working Paper, December 2026)  
 **License:** `MIT` (code/model/scripts) · `CC-BY-4.0` (paper text/figures)
 
 > **교육 및 연구 목적 고지 (Non-Clinical Educational Disclaimer):** 본 워킹페이퍼는 일산화탄소 중독 후 뇌 손상 환자의 회복·돌봄·보조기술·경제성·기업 윤리 신호이론을 학술적으로 종합한 교육 및 연구용 자료입니다. 개별 환자에 대한 의학적 진단, 처방, 치료 권고가 아니며 모든 임상적 결정은 전문 의료진과 상의해야 합니다.
@@ -12,19 +12,25 @@
 
 ## 한국어 요약 (Korean Abstract)
 
-일산화탄소(CO) 중독은 급성 저산소성 뇌 손상뿐만 아니라 수일에서 수개월의 잠복기 이후 지연성 신경학적 후유증(DNS)을 유발하여, 일부 생존자에게 심각한 운동·자세 조절 장애, 연하곤란, 인지·언어 기능 저하를 남긴다. 본 오픈액세스 학제간 워킹페이퍼는 스스로 몸을 가누기 어려운 중증 CO 뇌 손상 환자와 보호자에게 실제로 도움이 되는 의학적·공학적·경제적 해법을 세 축으로 통합 정리한다.
+**목적.** 일산화탄소(CO) 중독은 저산소성 허혈성 뇌손상과 지연성 신경학적 후유증(DNS)을 일으켜 일부 생존자에게 심한 운동·언어·실행기능 장애를 남긴다. 이 논문은 (1) 이들에게 적용할 근거가 있는 돌봄과 보조기술은 무엇인지, (2) 보호자 효과를 넣으면 뇌-컴퓨터 인터페이스(BCI)의 가정된 가치가 어떻게 달라지는지, (3) 기업의 보조기술 약속이 언제 ‘윤리 워싱’보다 유리한지를 묻는다.
 
-1. **임상 및 재활 의학 영역:** 급성기 고압산소치료(HBOT)의 무작위대조시험(RCT) 근거 및 이질성(Weaver et al., 2002; Annane et al., 2011; Cochrane review)을 객관적으로 검토하고, 다학제 신경재활(Turner-Stokes et al., 2015), 자세 유지 및 욕창 예방, 연하곤란·호흡기 관리, 보호자 지원 프로그램의 중요성을 정리한다.
-2. **의공학 및 보조기술·BCI 영역:** 저비용 오픈소스 보완대체의사소통(AAC) 및 스마트홈 IoT부터 비침습 하이브리드 EEG·아이트래킹 BCI, 최소침습 혈관내 BCI(Synchron Stentrode, Mitchell et al., 2023), 침습 피질내 음성·필기 디코딩 BCI(Willett et al., 2021; 2023), 기능적 전기자극(FES) 및 소프트 로봇 외골격(Kirtas et al., 2026)의 기술성숙도(TRL)와 실사용 한계를 비교한다.
-3. **보건경제학 및 기업 윤리 마케팅(시그널링 이론) 영역:** 재현 가능한 Python 시뮬레이션(`simulations/verify_model.py`)을 통해, 보험자 관점에서는 비용효과성이 낮아 보이는 보조기술·BCI라도 **비공식 보호자의 돌봄 시간 절감과 보호자 QALY**를 반영한 사회적 관점에서는 순편익(INMB)이 극적으로 개선됨을 보인다. 또한 Spence(1973) 신호이론 기반의 게임을 통해, 제3자 검증 확률이 임계치($p^* = 0.311$)를 넘어서면 저렴한 ‘윤리 워싱(ethics-washing)’보다 **오픈소스 공개·독립 검증을 수반한 진정성 있는 공유가치창출(CSV)** 투자가 기업의 브랜드·ESG·인재 확보 측면에서 우월 전략이 됨을 제시한다.
+**방법.** 문헌 26편의 서술적 고찰에 5년 비용효과 모형과 신호 모형을 더했다. 모형의 입력값은 모두 가정이며 측정값이 아니다.
+
+**결과.** 검토한 BCI 연구 가운데 CO 뇌손상 환자를 포함한 것은 없었다. QALY당 5만 달러 기준에서 예시적 혈관내 BCI의 순편익(INMB)은 보험자 관점 −62,942달러에서 사회적 관점 +5,525달러로 바뀐다. 그러나 보호자 QALY를 빼면 −12,794달러가 되고, 하루 돌봄 절감 시간이 2.0시간에서 1.78시간 아래로만 줄어도 이득이 사라진다. 저비용 의사소통 보조기기는 시험한 모든 경우에 양수였다. 신호 모형에서 역량 있는 기업은 적발 확률이 $p^*=0.311$을 넘으면 검증 가능한 약속을 택하지만, 기준 벌칙에서는 적발 확률을 아무리 높여도 역량이 낮은 기업의 워싱을 막지 못한다.
+
+**의의.** 이런 기술의 급여를 논의하기 전에 CO 생존자와 보호자에게서 무엇을 먼저 측정해야 하는지를 보여 준다.
 
 ---
 
 ## English Abstract
 
-Carbon monoxide (CO) poisoning causes acute hypoxic–ischemic brain injury and delayed neurological sequelae (DNS), leaving severely affected survivors with parkinsonism, ataxia, spasticity, dysphagia, and communication impairments. This open-access interdisciplinary working paper synthesizes (1) evidence-based clinical and rehabilitative care, (2) assistive technology and brain–computer interface (BCI) engineering, and (3) health economics paired with corporate ethics signaling theory.
+**Purpose.** Carbon monoxide (CO) poisoning can cause hypoxic–ischemic brain injury and delayed neurological sequelae (DNS). This paper asks (1) which care and assistive technologies have evidence applicable to severely affected survivors, (2) how the assumed value of a brain–computer interface (BCI) changes when caregiver effects are counted, and (3) when a firm's assistive-technology commitment is worth more to it than ethics-washing.
 
-Using a reproducible Python toy model (`simulations/verify_model.py`, verified with `pytest`), we demonstrate that shifting from a narrow healthcare-payer perspective to a societal perspective incorporating informal caregiver-time savings ($15/hr shadow wage) and caregiver QALYs makes both **Open-Source AAC + IoT** (Societal ICER: **−$25,621/QALY**) and **Hybrid EEG + Eye-Tracking BCI** (Societal ICER: **−$7,249/QALY**) dominant (net cost-saving), and flips an illustrative **Endovascular BCI (Stentrode-class)** from negative payer INMB (**−$62,942**) to positive societal INMB (**+$5,525**) at a $50,000/QALY threshold. In a Spence-style CSR signaling game, third-party audit/exposure probabilities above **$p^* = 0.311$** strictly favor credible, verifiable assistive-tech commitments over cheap ethics-washing.
+**Methods.** A narrative review of 26 sources and two illustrative models. All model inputs are assumptions, not measurements.
+
+**Results.** None of the BCI studies reviewed enrolled patients with CO brain injury. At $50,000/QALY, an illustrative endovascular BCI moves from a payer INMB of −$62,942 to a societal INMB of +$5,525, but the gain disappears without caregiver QALYs (−$12,794) or if caregiver time saved falls from 2.0 to below 1.78 hours a day. Low-cost communication aids stay positive in every case tested. A capable firm prefers a verifiable commitment once the exposure probability exceeds *p\** = 0.311, but at the baseline penalty no exposure probability deters washing by less capable firms.
+
+**Significance.** The results identify what needs to be measured in CO survivors and caregivers before reimbursement is considered.
 
 ---
 
@@ -37,12 +43,22 @@ Using a reproducible Python toy model (`simulations/verify_model.py`, verified w
 | Endovascular BCI (Stentrode-class) | −$62,942 | $5,525 | $46,452 | $100,525 |
 | Intracortical Speech/Motor BCI | −$141,681 | −$58,605 | $80,468 | $101,395 |
 
+One-way sensitivity of the 5-year societal INMB (USD):
+
+| Assistive Modality | Base case | No caregiver QALYs | No caregiver time saved | Half patient QALY gain |
+|---|---:|---:|---:|---:|
+| Open-Source AAC + IoT | 48,485 | 39,326 | 28,426 | 37,036 |
+| Hybrid EEG + Eye-Track BCI | 52,436 | 40,987 | 22,348 | 35,263 |
+| Endovascular BCI (Stentrode-class) | 5,525 | −12,794 | −44,623 | −24,244 |
+| Intracortical Speech/Motor BCI | −58,605 | −81,504 | −118,783 | −95,243 |
+
 ---
 
 ## Full Manuscript & References
 
-- LaTeX source manuscript: [`paper/paper.tex`](paper/paper.tex)
-- Verified BibTeX bibliography (26 peer-reviewed entries): [`paper/references.bib`](paper/references.bib)
+- English (original): [`paper/paper.tex`](paper/paper.tex) · [PDF](paper/paper.pdf)
+- 简体中文 (translation): [`paper/paper.zh.tex`](paper/paper.zh.tex) · [PDF](paper/paper.zh.pdf)
+- BibTeX bibliography (26 entries): [`paper/references.bib`](paper/references.bib)
 - Reproducible quantitative model & tests: [`simulations/verify_model.py`](simulations/verify_model.py)
 - Preprint submission & AI-disclosure checklist: [`submission/PREPRINT_CHECKLIST.md`](submission/PREPRINT_CHECKLIST.md)
 
@@ -64,8 +80,8 @@ Using a reproducible Python toy model (`simulations/verify_model.py`, verified w
 
 ## Conclusion
 
-For the illustrative inputs used here, the choice of perspective changed the result: an endovascular interface that loses value for the payer (INMB $-$62{,}942$) becomes slightly positive once caregiver time and quality of life are counted ($+$5{,}525$). Low-cost communication aids were favourable from both sides, which supports offering them first. In the signalling model, honest commitment pays only when outside verification is likely enough ($p>0.311$). These thresholds come from assumed parameters. Cohort data on Korean survivors and their caregivers are needed before any of them can guide reimbursement.
+Multidisciplinary rehabilitation has the strongest evidence, although it comes from acquired brain injury in general. Low-cost communication aids were favourable under every assumption tested, which supports trying them first. The endovascular BCI became slightly favourable only when caregiver benefits were counted, and small changes in the assumptions reversed that result. The most important unknowns are the caregiver hours actually saved, caregiver and patient quality of life, and the ability of CO survivors to use a BCI. Until they are measured, none of these thresholds should guide reimbursement or an individual treatment decision.
 
 ## AI-Assistance Disclosure
 
-In the revision of 26 December 2026, Claude (Anthropic) was used to check the bibliographic records against Crossref, and to draft the added source notes and conclusion.
+In the revisions of 26 December 2026, Claude (Anthropic) was used to check the bibliographic records against Crossref, compare clinical statements with PubMed abstracts, add the sensitivity analysis and the correction to Model B, draft the revised passages, and prepare the Chinese translation.
