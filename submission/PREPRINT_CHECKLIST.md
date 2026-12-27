@@ -1,13 +1,13 @@
-# Preprint Submission Checklist (`v0.1.0`)
+# Preprint Submission Checklist (`v0.2.0`)
 
 **Status:** Internal draft ready for author review. **Do NOT submit to external preprint servers automatically.**
 
 ## 1. Author & Licensing Metadata Verification
 - [x] Canonical author name: `Hyeon-Geun Oh` (`오현근`)
-- [x] Affiliation: `Department of Cadastral Science, Cheongju University, Cheongju, Republic of Korea`
+- [x] Affiliation: `Department of Land Management, College of Humanities and Social Sciences, Cheongju University, Cheongju, Republic of Korea`
 - [x] ORCID: `https://orcid.org/0009-0007-6327-2520`
 - [x] Dual license declared (`MIT` for code/models; `CC-BY-4.0` for manuscript text/figures)
-- [x] `CITATION.cff` populated (`version: 0.1.0`)
+- [x] `CITATION.cff` populated (`version: 0.2.0`)
 
 ## 2. Scientific & Ethical Integrity
 - [x] Zero patient-identifiable information (PII) or private medical records included
@@ -29,4 +29,4 @@
 - [ ] Review all Korean/English wording in `PAPER.md` and `README.md`
 - [ ] Confirm institutional email address (optional) if required by Zenodo/OSF/arXiv
 - [ ] Verify whether `ohhyeongeun/openvoice-aac` should remain omitted or be made public before linking externally
-- [ ] Create GitHub Release `v0.1.0` and enable Zenodo archival when ready
+- [ ] Create GitHub Release `v0.2.0` and enable Zenodo archival when ready
